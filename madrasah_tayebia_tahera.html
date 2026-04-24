@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madrasah e Tayebia Tahera</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #1a6641;
+    --emerald-dark: #0f4a2e;
+    --emerald-light: #2a8a57;
+    --gold: #c8993a;
+    --gold-light: #e8b85a;
+    --cream: #fdf8f0;
+    --parchment: #f5ede0;
+    --text-dark: #1c1c1c;
+    --text-mid: #3a3a3a;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.12);
+    --radius: 6px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP HEADER ── */
+  .top-header {
+    background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, var(--emerald-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 18px 20px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px; right: -30px; bottom: -30px;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 0L37.5 15H52.5L41.25 22.5L45 37.5L30 30L15 37.5L18.75 22.5L7.5 15H22.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 0.75rem;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-top: 6px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: var(--emerald-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  .nav-logo {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    padding: 12px 0;
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+  }
+  .nav-links li a {
+    display: block;
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    padding: 16px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-links li a:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── NOTICE TICKER ── */
+  .notice-ticker {
+    background: var(--gold);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 38px;
+  }
+  .notice-label {
+    background: var(--emerald-dark);
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0 18px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .ticker-wrap {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+    animation: ticker 35s linear infinite;
+    padding-left: 100%;
+  }
+  .ticker-content span { margin-right: 60px; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── LANDING TWO-COLUMN ── */
+  .landing-grid {
+    max-width: 1200px;
+    margin: 28px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 0 20px;
+  }
+
+  /* Left col */
+  .left-col {}
+
+  /* Slideshow */
+  .slideshow {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    aspect-ratio: 16/9;
+    background: var(--emerald-dark);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    background-size: cover;
+    background-position: center;
+  }
+  .slide.active { opacity: 1; }
+  .slide-1 { background: linear-gradient(135deg, #0f4a2e 0%, #1a6641 50%, #2a8a57 100%); }
+  .slide-2 { background: linear-gradient(135deg, #1a3a6a 0%, #2a5a9a 50%, #3a7abf 100%); }
+  .slide-3 { background: linear-gradient(135deg, #4a1a0f 0%, #7a3a1a 50%, #9a5a2a 100%); }
+  .slide-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: var(--white);
+  }
+  .slide-arabic { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold-light); margin-bottom: 10px; }
+  .slide-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.4; }
+  .slide-sub { font-size: 0.85rem; opacity: 0.85; margin-top: 8px; font-style: italic; }
+  .slide-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .dot.active { background: var(--gold-light); }
+
+  /* Welcome */
+  .welcome-box {
+    margin-top: 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--emerald);
+    position: relative;
+  }
+  .welcome-box::before {
+    content: '❝';
+    position: absolute;
+    top: 10px; right: 16px;
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--emerald);
+    margin-bottom: 8px;
+  }
+  .welcome-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--emerald-dark);
+    margin-bottom: 10px;
+  }
+  .welcome-box p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+
+  /* Right col */
+  .right-col { display: flex; flex-direction: column; gap: 18px; }
+
+  /* Founder/Patronage */
+  .persons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .person-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--gold);
+    transition: transform 0.2s;
+  }
+  .person-card:hover { transform: translateY(-3px); }
+  .person-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+    color: var(--white);
+  }
+  .person-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--emerald-dark);
+    margin-bottom: 2px;
+  }
+  .person-card .role {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .person-card .bio {
+    font-size: 0.78rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* Message cards */
+  .message-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border-left: 3px solid var(--emerald);
+  }
+  .msg-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-light));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .msg-body {}
+  .msg-body .role {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .msg-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    color: var(--emerald-dark);
+    margin-bottom: 6px;
+  }
+  .msg-body p {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.65;
+  }
+
+  /* Notice panel */
+  .notice-panel {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid #e8e0d0;
+  }
+  .notice-panel-head {
+    background: var(--emerald);
+    color: var(--white);
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-list {
+    max-height: 160px;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+  .notice-item {
+    padding: 9px 16px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #f0e8da;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .notice-item:hover { background: #fdf5e8; }
+  .notice-item .ni-date {
+    font-size: 0.7rem;
+    background: var(--emerald);
+    color: var(--white);
+    border-radius: 3px;
+    padding: 1px 6px;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 1px;
+  }
+  .notice-item .ni-new {
+    font-size: 0.62rem;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 3px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+
+  /* ── FULL-WIDTH SECTIONS ── */
+  .full-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--emerald), var(--gold));
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--emerald-dark);
+  }
+  .section-header p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+  .section-bg {
+    background: var(--parchment);
+    padding: 40px 0;
+    margin: 0 0 0 0;
+  }
+
+  /* Courses */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .course-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-bottom: 3px solid var(--emerald);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--emerald), var(--gold));
+  }
+  .course-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .course-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .course-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--emerald-dark);
+    margin-bottom: 8px;
+  }
+  .course-card p { font-size: 0.8rem; color: #666; line-height: 1.6; }
+  .course-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--emerald);
+    color: var(--white);
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Activities */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+  .activity-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-4px); }
+  .activity-banner {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+  }
+  .ab-1 { background: linear-gradient(135deg, #1a6641, #2a8a57); }
+  .ab-2 { background: linear-gradient(135deg, #1a3a6a, #2a5a9a); }
+  .ab-3 { background: linear-gradient(135deg, #6a1a3a, #9a2a5a); }
+  .ab-4 { background: linear-gradient(135deg, #6a4a1a, #9a7a2a); }
+  .ab-5 { background: linear-gradient(135deg, #1a6a5a, #2a9a8a); }
+  .activity-body { padding: 14px 16px; }
+  .activity-body h4 { font-family: 'Playfair Display', serif; font-size: 0.92rem; color: var(--emerald-dark); margin-bottom: 5px; }
+  .activity-body p { font-size: 0.78rem; color: #666; line-height: 1.5; }
+
+  /* Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: transform 0.2s;
+    border: 1px solid #e8e0d0;
+  }
+  .service-card:hover { transform: translateY(-3px); border-color: var(--emerald); }
+  .svc-icon {
+    width: 50px; height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .svc-body h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--emerald-dark); margin-bottom: 5px; }
+  .svc-body p { font-size: 0.8rem; color: #666; line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--emerald-dark);
+    color: rgba(255,255,255,0.85);
+    margin-top: 40px;
+  }
+  .footer-top {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 44px 20px 36px;
+  }
+  .footer-brand {}
+  .footer-brand .brand-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.7); }
+  .contact-list { list-style: none; margin-top: 14px; }
+  .contact-list li {
+    display: flex;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .contact-list li span.icon { flex-shrink: 0; color: var(--gold-light); }
+  .contact-list li a { color: rgba(255,255,255,0.75); text-decoration: none; }
+  .contact-list li a:hover { color: var(--gold-light); }
+
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links li a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-links li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+  .footer-links li a:hover { color: var(--gold-light); }
+
+  .prospectus-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    background: var(--gold);
+    color: var(--white);
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .prospectus-btn:hover { background: var(--gold-light); }
+
+  .map-container {
+    background: rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .map-placeholder {
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.82rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .map-placeholder:hover { background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); }
+  .map-placeholder .map-icon { font-size: 2rem; }
+  .map-placeholder .map-label { font-weight: 600; color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* Scroll to top */
+  #scrollTop {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 44px; height: 44px;
+    background: var(--emerald);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: background 0.2s;
+  }
+  #scrollTop:hover { background: var(--emerald-light); }
+  #scrollTop.show { display: flex; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .landing-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .header-title { font-size: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .persons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="top-header">
+  <div class="header-arabic">مدرسة طيبية طاهرة</div>
+  <div class="header-title">Madrasah e Tayebia Tahera</div>
+  <div class="header-subtitle">An Institution of Islamic Education & Moral Excellence</div>
+  <div class="header-badge">Estd. 1985 · Affiliated & Recognized</div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">مدرسة طيبية طاهرة</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#notices">Notices</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#prospectus">Prospectus</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- NOTICE TICKER -->
+<div class="notice-ticker">
+  <div class="notice-label">📢 Notice</div>
+  <div class="ticker-wrap">
+    <div class="ticker-content">
+      <span>🎓 Admission Open 2024-25 — Apply Now for Hifzul Quran, Alim & Fazil Courses</span>
+      <span>📅 Annual Prize Giving Ceremony on 15 Ramadan — All Students & Parents Invited</span>
+      <span>📖 Midterm Examination Schedule Published — Check the Notice Board</span>
+      <span>🕌 Special Tafseer Session Every Friday after Jumu'ah Prayer</span>
+      <span>🌙 Registration for Summer Quran Camp 2024 is Now Open</span>
+      <span>📜 Result of Final Exam 2023 Published — Students Can Collect Certificates</span>
+    </div>
+  </div>
+</div>
+
+<!-- LANDING TWO COLUMN -->
+<div class="landing-grid" id="home">
+
+  <!-- LEFT COLUMN -->
+  <div class="left-col">
+    <!-- Slideshow -->
+    <div class="slideshow">
+      <div class="slide slide-1 active">
+        <div class="slide-inner">
+          <div class="slide-arabic">اقرأ بسم ربك</div>
+          <div class="slide-title">Madrasah e Tayebia Tahera</div>
+          <div class="slide-sub">Nurturing Minds with Faith, Knowledge & Wisdom</div>
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-inner">
+          <div class="slide-arabic">العلم نور</div>
+          <div class="slide-title">Excellence in Islamic Education</div>
+          <div class="slide-sub">Combining Dini and Modern Education Since 1985</div>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-inner">
+          <div class="slide-arabic">طلب العلم فريضة</div>
+          <div class="slide-title">Building Future Scholars & Leaders</div>
+          <div class="slide-sub">Hifz · Alim · Fazil · Modern Programs</div>
+        </div>
+      </div>
+      <div class="slide-dots">
+        <div class="dot active" onclick="goSlide(0)"></div>
+        <div class="dot" onclick="goSlide(1)"></div>
+        <div class="dot" onclick="goSlide(2)"></div>
+      </div>
+    </div>
+
+    <!-- Welcome -->
+    <div class="welcome-box">
+      <div class="section-tag">🌿 Welcome</div>
+      <h2>Assalamu Alaikum wa Rahmatullahi wa Barakatuh</h2>
+      <p>
+        Welcome to <strong>Madrasah e Tayebia Tahera</strong> — a beacon of Islamic learning and holistic education.
+        Founded on the principles of the Holy Quran and Sunnah, our institution has been nurturing
+        generations of scholars, hafiz, and upright citizens since its establishment. We combine
+        traditional Dini education with contemporary knowledge to prepare students for both this world
+        and the hereafter. We warmly invite you to join our family of learning, faith, and excellence.
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-col" id="about">
+
+    <!-- Founder & Patronage -->
+    <div>
+      <div class="section-tag" style="padding-left:4px">👑 Founder &amp; Patronage</div>
+      <div class="persons-grid">
+        <div class="person-card">
+          <div class="person-avatar">🧓</div>
+          <div class="role">Founder</div>
+          <h4>Hazrat Maulana<br>Abdur Rahman (R.A.)</h4>
+          <p class="bio">Visionary scholar who established this institution with a mission to spread authentic Islamic knowledge.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar">👴</div>
+          <div class="role">Chief Patron</div>
+          <h4>Al-Hajj<br>Mohammad Tahir</h4>
+          <p class="bio">A dedicated patron whose generous support and vision has shaped the institution's growth over decades.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message from Chairman -->
+    <div class="message-card">
+      <div class="msg-icon">🎓</div>
+      <div class="msg-body">
+        <div class="role">Message from</div>
+        <h4>The Chairman</h4>
+        <p>
+          "Our madrasah stands as a fortress of knowledge and taqwa. We are committed to
+          providing every student with the tools to become a servant of Allah, a responsible
+          citizen, and a carrier of the prophetic legacy. May Allah bless our efforts."
+        </p>
+      </div>
+    </div>
+
+    <!-- Message from Principal -->
+    <div class="message-card">
+      <div class="msg-icon">📚</div>
+      <div class="msg-body">
+        <div class="role">Message from</div>
+        <h4>The Principal</h4>
+        <p>
+          "Education at Madrasah e Tayebia Tahera is a journey of the soul and intellect.
+          We integrate Quranic teachings with modern skills, ensuring our students are
+          equipped for life in its fullest dimension. Welcome to a place of light and learning."
+        </p>
+      </div>
+    </div>
+
+    <!-- Notice Panel -->
+    <div class="notice-panel" id="notices">
+      <div class="notice-panel-head">📋 Notice Board</div>
+      <div class="notice-list">
+        <div class="notice-item">
+          <span class="ni-date">Jan 12</span>
+          <span class="ni-new">NEW</span>
+          <span>Admission Form 2024-25 available at the office and online portal</span>
+        </div>
+        <div class="notice-item">
+          <span class="ni-date">Jan 08</span>
+          <span>Annual Sports Day scheduled for 20th January — Participation mandatory</span>
+        </div>
+        <div class="notice-item">
+          <span class="ni-date">Dec 28</span>
+          <span class="ni-new">NEW</span>
+          <span>Winter vacation from 1–10 January. Classes resume 11 January</span>
+        </div>
+        <div class="notice-item">
+          <span class="ni-date">Dec 20</span>
+          <span>Final Examination results declared — Available at admin office</span>
+        </div>
+        <div class="notice-item">
+          <span class="ni-date">Dec 10</span>
+          <span>Special Sirah Conference — All Alim students must attend</span>
+        </div>
+        <div class="notice-item">
+          <span class="ni-date">Nov 30</span>
+          <span>Scholarship applications open for meritorious and underprivileged students</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COURSES SECTION -->
+<div class="section-bg" id="courses">
+  <div class="full-section">
+    <div class="section-header">
+      <h2>Courses for Students</h2>
+      <p>Comprehensive Islamic & Modern Education Programs</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <span class="course-icon">📖</span>
+        <h3>Hifzul Quran</h3>
+        <p>Complete memorization of the Holy Quran under expert Hafiz teachers with Tajweed mastery.</p>
+        <span class="course-badge">3–5 Years</span>
+      </div>
+      <div class="course-card">
+        <span class="course-icon">🕌</span>
+        <h3>Noorani Qaida & Nazera</h3>
+        <p>Foundation course in Quran recitation, correct pronunciation, and basic Islamic studies.</p>
+        <span class="course-badge">1–2 Years</span>
+      </div>
+      <div class="course-card">
+        <span class="course-icon">🎓</span>
+        <h3>Alim Course</h3>
+        <p>In-depth study of Hadith, Fiqh, Tafseer, Arabic grammar, and Islamic jurisprudence.</p>
+        <span class="course-badge">6 Years</span>
+      </div>
+      <div class="course-card">
+        <span class="course-icon">📜</span>
+        <h3>Fazil (Kamil)</h3>
+        <p>Advanced specialization in Islamic sciences — Hadith, Fiqh, Tafseer & Arabic literature.</p>
+        <span class="course-badge">2 Years Post-Alim</span>
+      </div>
+      <div class="course-card">
+        <span class="course-icon">✏️</span>
+        <h3>Dakhil & Alim (Board)</h3>
+        <p>Board-affiliated programs for SSC & HSC equivalent certification with Islamic curriculum.</p>
+        <span class="course-badge">Board Recognized</span>
+      </div>
+      <div class="course-card">
+        <span class="course-icon">🌍</span>
+        <h3>Arabic Language</h3>
+        <p>Spoken and written Arabic language course enabling students to engage with Islamic texts.</p>
+        <span class="course-badge">All Levels</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER ACTIVITIES SECTION -->
+<div class="full-section" id="activities" style="margin-top:40px">
+  <div class="section-header">
+    <h2>Other Activities</h2>
+    <p>Holistic development beyond the classroom</p>
+  </div>
+  <div class="activities-grid">
+    <div class="activity-card">
+      <div class="activity-banner ab-1">🏆</div>
+      <div class="activity-body">
+        <h4>Annual Prize Giving</h4>
+        <p>Celebrating academic excellence and outstanding moral character of students every year.</p>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-banner ab-2">📣</div>
+      <div class="activity-body">
+        <h4>Quran Competition</h4>
+        <p>Intra & inter-madrasah competitions in Hifz, Tajweed, Qiraat and Islamic quiz.</p>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-banner ab-3">🌙</div>
+      <div class="activity-body">
+        <h4>Ramadan Programs</h4>
+        <p>Special Tarawih, Quran Khatm, Itikaf and Iftar gatherings during the holy month.</p>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-banner ab-4">⚽</div>
+      <div class="activity-body">
+        <h4>Sports & Physical</h4>
+        <p>Annual sports day, cricket, football and indoor games promoting physical wellness.</p>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-banner ab-5">🎤</div>
+      <div class="activity-body">
+        <h4>Waz & Milad Mahfil</h4>
+        <p>Regular Islamic gatherings, Sirah conferences and Naat recitation programs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="section-bg" id="services">
+  <div class="full-section">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Supporting students and community with comprehensive facilities</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon">🏠</div>
+        <div class="svc-body">
+          <h4>Residential Hostel</h4>
+          <p>Safe, comfortable boarding facility for outstation students with nutritious meals and 24/7 supervision.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">📚</div>
+        <div class="svc-body">
+          <h4>Library & Resources</h4>
+          <p>Extensive Islamic library with thousands of books, manuscripts, and digital resources for research.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💊</div>
+        <div class="svc-body">
+          <h4>Medical Aid</h4>
+          <p>First aid facility and health checkup services for students in partnership with local health centres.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🏦</div>
+        <div class="svc-body">
+          <h4>Scholarship & Aid</h4>
+          <p>Financial assistance, full & partial scholarships for meritorious and underprivileged students.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🕌</div>
+        <div class="svc-body">
+          <h4>Mosque & Prayer</h4>
+          <p>On-campus mosque with regular congregational prayers, Jumma and special Islamic programs.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💻</div>
+        <div class="svc-body">
+          <h4>Digital Learning</h4>
+          <p>Computer lab and digital resources integrating modern technology with Islamic education.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+
+    <!-- Brand + Contact -->
+    <div class="footer-brand">
+      <div class="brand-arabic">مدرسة طيبية طاهرة</div>
+      <h3>Madrasah e Tayebia Tahera</h3>
+      <p>An institution dedicated to spreading the light of Islamic knowledge and nurturing scholars who serve both Deen and Dunya with wisdom and integrity.</p>
+      <ul class="contact-list">
+        <li><span class="icon">📍</span> <span>Madrasah Road, Upazila, District, Bangladesh</span></li>
+        <li><span class="icon">📞</span> <span><a href="tel:+8801700000000">+880 17000-00000</a> | <a href="tel:+8801800000000">+880 18000-00000</a></span></li>
+        <li><span class="icon">✉️</span> <span><a href="mailto:info@tayebiatahera.edu.bd">info@tayebiatahera.edu.bd</a></span></li>
+        <li><span class="icon">🕐</span> <span>Office Hours: Sat–Thu, 8:00 AM – 4:00 PM</span></li>
+      </ul>
+    </div>
+
+    <!-- Important Links -->
+    <div class="footer-col">
+      <h4>Important Links</h4>
+      <ul class="footer-links">
+        <li><a href="#">About the Madrasah</a></li>
+        <li><a href="#">Admission Form</a></li>
+        <li><a href="#">Exam Results</a></li>
+        <li><a href="#">Course Syllabus</a></li>
+        <li><a href="#">Notice Board</a></li>
+        <li><a href="#">Academic Calendar</a></li>
+        <li><a href="#">Faculty List</a></li>
+        <li><a href="#">Photo Gallery</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#">Student Portal</a></li>
+        <li><a href="#">Payment Gateway</a></li>
+        <li><a href="#">BMEB Official Site</a></li>
+        <li><a href="#">Islamic Foundation</a></li>
+        <li><a href="#">Waqf Administration</a></li>
+        <li><a href="#">Alumni Network</a></li>
+        <li><a href="#">Donation / Sadaqah</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+      <a href="#prospectus" class="prospectus-btn" id="prospectus">📥 Download Prospectus</a>
+    </div>
+
+    <!-- Map -->
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <div class="map-container">
+        <a class="map-placeholder"
+           href="https://maps.google.com/?q=Madrasah+e+Tayebia+Tahera+Bangladesh"
+           target="_blank" rel="noopener">
+          <span class="map-icon">🗺️</span>
+          <span class="map-label">View on Google Maps</span>
+          <span>Madrasah e Tayebia Tahera</span>
+          <span style="font-size:0.75rem; opacity:0.7">Click to open directions</span>
+        </a>
+      </div>
+      <div style="margin-top:16px; font-size:0.78rem; color:rgba(255,255,255,0.6); line-height:1.7;">
+        <strong style="color:rgba(255,255,255,0.85)">Social Media</strong><br>
+        <a href="#" style="color:rgba(255,255,255,0.65); text-decoration:none;">📘 Facebook Page</a><br>
+        <a href="#" style="color:rgba(255,255,255,0.65); text-decoration:none;">▶️ YouTube Channel</a><br>
+        <a href="#" style="color:rgba(255,255,255,0.65); text-decoration:none;">📷 Instagram</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2024 <span>Madrasah e Tayebia Tahera</span> · All Rights Reserved ·
+    Designed with ❤️ for Islamic Education ·
+    <a href="mailto:info@tayebiatahera.edu.bd" style="color:var(--gold-light); text-decoration:none;">info@tayebiatahera.edu.bd</a>
+  </div>
+</footer>
+
+<!-- Scroll Top Button -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+  // Slideshow
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  setInterval(() => {
+    goSlide((currentSlide + 1) % slides.length);
+  }, 4500);
+
+  // Scroll to top button
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    st.classList.toggle('show', window.scrollY > 400);
+  });
+</script>
+</body>
+</html>
